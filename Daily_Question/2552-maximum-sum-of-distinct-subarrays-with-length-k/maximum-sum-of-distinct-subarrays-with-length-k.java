@@ -1,32 +1,31 @@
 class Solution {
     public long maximumSubarraySum(int[] nums, int k) {
-        long sum=0;
-        long Maxsum=0;
+        int left = 0;
+        long max = 0;
+        long sum = 0;
 
         HashSet<Integer> set = new HashSet<>();
 
-        int j=0;
+        for (int right = 0; right < nums.length; right++) {
 
-        for(int i=0;i<nums.length;i++){
-            while(set.contains(nums[i])){
-                set.remove(nums[j]);
-                sum-=nums[j];
-                j++;
+            while (set.contains(nums[right])) {
+                set.remove(nums[left]);
+                sum -= nums[left];
+                left++;
             }
 
-            set.add(nums[i]);
-            sum+=nums[i];
+            set.add(nums[right]);
+            sum += nums[right];
 
-            if(i-j+1>k){
-                set.remove(nums[j]);
-                sum-=nums[j];
-                j++;
+            if (right - left + 1 == k) {
+                max = Math.max(max, sum);
+
+                set.remove(nums[left]);
+                sum -= nums[left];
+                left++;
             }
 
-            if(i-j+1==k){
-                Maxsum=Math.max(sum,Maxsum);
-            }
         }
-        return Maxsum;
+        return max;
     }
 }
